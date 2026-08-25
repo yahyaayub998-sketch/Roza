@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بۆ ڕۆزە ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nrt&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <div id="start-screen" class="screen active">
+            <div class="speech-bubble">شتێکم پێیە بۆت...</div>
+            <div class="character" onclick="openEnvelope()">
+                <img src="https://api.iconify.design/fluent-emoji-flat:bear.svg" alt="Bear">
+            </div>
+            <p class="instruction">کلیلک لە دودو بکه</p>
+        </div>
+
+        <div id="envelope-screen" class="screen">
+            <div class="envelope-card">
+                <div class="stamp">LOVE</div>
+                <div class="airmail">VIA AIR MAIL</div>
+                <div class="heart-seal">❤️</div>
+                <button class="open-btn" onclick="showCards()">نامەکە بکەرەوە ✉️</button>
+            </div>
+        </div>
+
+        <div id="cards-screen" class="screen">
+            <div class="card-slider">
+                
+                <div class="card active">
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=400" alt="Rose">
+                    </div>
+                    <p class="card-text">لەو ڕۆژەی هاتیتە ژیانمەوە، مانایەکی نوێت بە هەموو چرکەیەک بەخشیوە. تۆ ئەو خەونەی کە نامەوێت هەرگیز لێی خەبەرم ببێتەوە.</p>
+                    <span class="signature">- هەناسەت</span>
+                </div>
+
+                <div class="card">
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=400" alt="Love">
+                    </div>
+                    <p class="card-text">هەر جارێک سەری چاوەکانت دەکەم، هۆکارێکی نوێ دەدۆزمەوە بۆ ئەوەی زیاتر ئاشقت بم. تۆ جوانترین ڕەنگاوڕەنگی ژیانمی، ڕۆزە گیان.</p>
+                    <span class="signature">- ئاشقە شێتەکەت</span>
+                </div>
+
+                <div class="card">
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?q=80&w=400" alt="Heart">
+                    </div>
+                    <p class="card-text">گرنگ نییە چەندە لێمەوە دوور بیت، دڵم هەمیشە لەگەڵ ترپەکانی دڵی تۆ لێ دەدات. تۆ نیوەکەی تری ڕۆحمی.</p>
+                    <span class="signature">- هەمیشە لەگەڵتدا</span>
+                </div>
+
+                <div class="card">
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=400" alt="Together">
+                    </div>
+                    <p class="card-text">لەناو هەموو دەنگەکانی جیهاندا، گوێگرتن لە دەنگی تۆ تاکە ئارامییەکە کە بەدوایدا دەگەڕێم.</p>
+                    <span class="signature">- ڕووناكی چاوەکانم</span>
+                </div>
+
+                <div class="card">
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=400" alt="Happy">
+                    </div>
+                    <p class="card-text">ئەگەر بتوانم یەک شت لەم ژیانەدا هەڵبژێرم، ئەوا هەڵبژاردنی من هەمیشە و هەمیشە هەر تۆ دەبیت.</p>
+                    <span class="signature">- تاقانەی دڵم</span>
+                </div>
+
+                <div class="card">
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1474552284552-475373e24226?q=80&w=400" alt="Forever">
+                    </div>
+                    <p class="card-text">خۆشم دەوێیت، نەگ تەنیا لەبەر ئەوەی کە کەسێکی تایبەتی، بەڵکو لەبەر ئەوەی من کاتێک لەگەڵ تۆم خۆشترین کاتەکانم دەژیم.</p>
+                    <span class="signature">- تەنیا بۆ تۆ</span>
+                </div>
+
+                <div class="card">
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?q=80&w=400" alt="Rose Gift">
+                    </div>
+                    <p class="card-text">بەڵێنت پێ دەدەم، تا ئەو کاتەی دڵم لێ دەدات، تەنیا و تەنیا شوێنی تۆ دەبێت. خۆشم دەوێیت بەقەد هەموو گەردوون، ڕۆزەکەم ❤️.</p>
+                    <span class="signature">- ئاشقە سەرسەختەکەت ♡</span>
+                </div>
+
+            </div>
+            <button class="next-btn" onclick="nextCard()">نامەی دواتر ✉️</button>
+        </div>
+    </div>
+
+    <script>
+        let currentCardIndex = 0;
+        const cards = document.querySelectorAll('.card');
+
+        function openEnvelope() {
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('envelope-screen').classList.add('active');
+        }
+
+        function showCards() {
+            document.getElementById('envelope-screen').classList.remove('active');
+            document.getElementById('cards-screen').classList.add('active');
+        }
+
+        function nextCard() {
+            cards[currentCardIndex].classList.remove('active');
+            currentCardIndex = (currentCardIndex + 1) % cards.length;
+            cards[currentCardIndex].classList.add('active');
+        }
+    </script>
+</body>
+</html>
